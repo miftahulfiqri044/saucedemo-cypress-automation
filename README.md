@@ -1,21 +1,22 @@
 # SauceDemo Automation Project
 
-Projek ini adalah automation testing framework menggunakan **Cypress** dengan pola desain **Page Object Model (POM)** dan standar **Best Practices**.
+Projek ini adalah automation testing framework menggunakan **Cypress** dengan pola desain **Page Object Model (POM)** dan standar **Best Practices** untuk memastikan kualitas dan kecepatan eksekusi.
 
-## 🚀 Fitur Utama
-- **Page Object Model**: Memisahkan selektor dan aksi halaman dari script tes.
-- **Custom Commands**: Penggunaan `cy.login()` untuk aksi yang berulang.
-- **Sorting & Filtering**: Pengujian fitur pengurutan produk berdasarkan nama dan harga.
-- **Sidebar Navigation**: Pengujian Logout dan Reset App State.
-- **Clean Structure**: Folder yang tertata rapi untuk kemudahan maintain.
+## 🚀 Fitur & Konsep Advance
+- **Page Object Model**: Pemisahan selektor dan aksi halaman dari script tes untuk kemudahan pemeliharaan.
+- **Session Caching (`cy.session`)**: Mengoptimasikan login dengan menyimpan session state, sehingga login UI hanya dilakukan sekali per suite.
+- **Data Driven Testing (Fixtures)**: Memisahkan data test (kredensial, pesan error) ke dalam file `cypress/fixtures/userData.json`.
+- **TypeScript Support**: Konfigurasi `tsconfig.json` untuk dukungan pengecekan tipe data dan autocompletion (IntelliSense).
+- **Custom Commands**: Abstraksi logika berulang menggunakan perintah kustom Cypress.
+- **Clean Structure**: Folder tertata rapi mengikuti standar industri QA Automation.
 
 ## 🛠️ Prasyarat
 - Node.js installed (v14+)
 - npm installed
 
 ## 📦 Instalasi
-1. Clone atau download folder ini.
-2. Jalankan perintah berikut di terminal:
+1. Clone repository ini.
+2. Jalankan perintah instalasi:
    ```bash
    npm install
    ```
@@ -31,9 +32,11 @@ Untuk membuka **Cypress Test Runner** (Interactive):
 npx cypress open
 ```
 
-## 📂 Struktur Folder
+## 📂 Struktur Folder Utama
 - `cypress/e2e/`: Script tes utama (Auth, Products, Checkout).
 - `cypress/support/pages/`: Page Objects dengan pola `BasePage` inheritance.
-- `cypress/support/components/`: UI Komponen yang reusable (Sidebar).
-- `cypress/support/commands.js`: Custom commands.
-- `cypress.config.js`: Konfigurasi Cypress.
+- `cypress/support/components/`: Komponen UI reusable (Sidebar).
+- `cypress/fixtures/`: Data test statis (JSON).
+- `cypress/support/commands.js`: Custom commands yang dioptimasi.
+- `tsconfig.json`: Konfigurasi dukungan TypeScript.
+- `cypress.config.js`: Konfigurasi global Cypress.

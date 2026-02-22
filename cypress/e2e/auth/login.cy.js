@@ -2,19 +2,27 @@ import LoginPage from '../../support/pages/LoginPage'
 import InventoryPage from '../../support/pages/InventoryPage'
 
 describe('Pengujian Login', () => {
+    let userData
+
     beforeEach(() => {
-        LoginPage.visit()
+        cy.fixture('userData').then((data) => {
+            userData = data
+        })
     })
 
     it('harus berhasil login dengan kredensial yang valid', () => {
-        LoginPage.login(Cypress.env('username'), Cypress.env('password'))
-        InventoryPage.validateTitle('Products')
+        cy.login(userData.validUser.username, userData.validUser.password)
+        LoginPage.visit() // Session will restore cookies, visit will go directly to inventory or login depending on app state. 
+        // Note: With cy.session, we often don't need LoginPage.visit() if cy.login already handles it, 
+        // but for compatibility with POM, we might visit the target page.
+        InventoryPage.validateTitle(userData.pageTitles.inventory)
         cy.url().should('include', '/inventory.html')
     })
 
     it('harus menampilkan pesan error dengan kredensial yang tidak valid', () => {
-        LoginPage.login('locked_out_user', 'secret_sauce')
+        LoginPage.visit()
+        LoginPage.login(userData.invalidUser.username, userData.invalidUser.password)
         LoginPage.errorMessage.should('be.visible')
-        LoginPage.errorMessage.should('contain', 'Epic sadface: Sorry, this user has been locked out.')
+        LoginPage.errorMessage.should('contain', userData.errorMessages.lockedOut)
     })
 })
